@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.000
+Halo! Kita akan mempelajari rumus dan fungsi dasar spreadsheet.
+
+00:00:15.000 --> 00:00:38.000
+Rumus selalu diawali tanda sama dengan. Contohnya sama dengan B2 tambah C2.
+
+00:00:38.000 --> 00:01:05.000
+SUM digunakan untuk menjumlahkan data. AVERAGE menghitung rata-rata.
+
+00:01:05.000 --> 00:01:30.000
+MAX mencari nilai terbesar, MIN mencari nilai terkecil, dan COUNT menghitung banyak sel berisi angka.
+
+00:01:30.000 --> 00:01:55.000
+Fungsi IF menguji kondisi. Misalnya, jika nilai minimal 70, tampilkan Tuntas; jika tidak, tampilkan Perlu belajar.
+
+00:01:55.000 --> 00:02:25.000
+Coba fungsi-fungsi tersebut pada lembar latihan Bab 2. Perhatikan hasil dan maknanya.
