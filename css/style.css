@@ -415,3 +415,91 @@ body{background:radial-gradient(circle at 2% 10%,rgba(255,207,128,.24),transpare
 .hunt-instructions{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:20px 0}.hunt-instructions>div{background:#fff;border:1px solid #e5eaf3;border-radius:18px;padding:18px}.hunt-instructions p{margin:7px 0 0;color:#64748b;font-size:14px}.hunt-formula-guide{display:flex;flex-direction:column;gap:8px}.hunt-formula-guide code{background:#eff6ff;color:#1d4ed8;padding:8px 10px;border-radius:8px;font-size:12px}
 .hunt-workspace{background:#fff;border:1px solid #e5eaf3;border-radius:22px;padding:20px;box-shadow:0 12px 35px #243b6510}.hunt-toolbar{display:flex;justify-content:space-between;gap:18px;align-items:end}.hunt-toolbar h2{margin:5px 0;font-size:22px;color:#172554}.hunt-toolbar small,.hunt-table-meta{color:#64748b;font-size:12px}.hunt-toolbar-actions{display:flex;gap:10px;flex-wrap:wrap}.hunt-toolbar-actions label,.hunt-answer-fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#475569}.hunt-toolbar-actions select,.hunt-answer-fields input{border:1px solid #dbe3ef;border-radius:10px;padding:10px;background:#fff;color:#1e293b;min-width:155px}.hunt-table-meta{display:flex;justify-content:space-between;margin:18px 0 8px}.hunt-table-wrap{overflow:auto;border:1px solid #e5eaf3;border-radius:12px;max-height:360px}.hunt-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}.hunt-table th{position:sticky;top:0;background:#eef4ff;color:#334155;text-align:left;padding:11px}.hunt-table td{padding:9px 11px;border-top:1px solid #edf1f6;color:#475569}.hunt-table tbody tr:nth-child(even){background:#fafcff}.hunt-mission-card{margin-top:22px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#f4f8ff,#f8f5ff);border:1px solid #dce7fb}.hunt-mission-top{display:flex;justify-content:space-between;color:#64748b;font-size:12px;font-weight:800}.hunt-progress{height:8px;background:#e2e8f0;border-radius:20px;margin:10px 0 18px;overflow:hidden}.hunt-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0d9488,#6366f1);transition:width .3s}.hunt-mission-card h3{margin:0 0 7px;color:#172554;font-size:21px}.hunt-mission-card p{color:#475569;font-size:14px;line-height:1.65}.hunt-answer-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.hunt-answer-fields input{width:100%;font-size:14px}.hunt-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.hunt-actions [hidden]{display:none}.hunt-actions span{font-size:13px}.hunt-actions small{display:block;color:#64748b;margin-top:5px}.hunt-correct{color:#15803d}.hunt-wrong{color:#b45309}.hunt-finish{font-size:54px;margin:12px 0}
 @media(max-width:700px){.hunt-instructions{grid-template-columns:1fr}.hunt-toolbar{align-items:stretch;flex-direction:column}.hunt-toolbar-actions{display:grid;grid-template-columns:1fr 1fr}.hunt-toolbar-actions select{min-width:0;width:100%}.hunt-answer-fields{grid-template-columns:1fr}.hunt-table-meta{gap:8px;flex-direction:column}.hunt-workspace{padding:13px}.hunt-hero{padding:22px!important}.hunt-hero:after{right:12px;font-size:100px}}
+
+
+/* Responsive refinement: desktop, tablet, and mobile */
+img,svg,video,iframe{max-width:100%}
+#app,.page-shell,.panel,.card,.hunt-workspace,.hunt-hero{min-width:0}
+.page-shell{width:min(1160px,calc(100% - 48px))}
+.main-nav{min-width:0}
+.main-nav a{white-space:nowrap}
+.stitch-video-embed,.stitch-video-secondary iframe{width:100%;aspect-ratio:16/9;height:auto}
+.table-wrap,.hunt-table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hunt-table{min-width:680px}
+.hunt-table th,.hunt-table td{white-space:nowrap}
+.hunt-toolbar-actions select,.hunt-answer-fields input{max-width:100%;min-width:0}
+.hunt-answer-fields>*{min-width:0}
+button,.btn,.stitch-primary-btn,.stitch-secondary-btn{touch-action:manipulation}
+input,select,textarea{max-width:100%}
+pre,.formula,code{overflow-wrap:anywhere}
+.stitch-mobile-nav{max-width:calc(100vw - 20px);overflow-x:auto;overscroll-behavior-x:contain}
+.stitch-mobile-nav a{flex:0 0 auto}
+@media(max-width:1024px){
+ .topbar{gap:12px;padding-inline:3%}
+ .main-nav{gap:2px}
+ .main-nav a{padding:8px 9px;font-size:12px}
+ .page-shell{width:94%}
+ .hunt-instructions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+ .topbar{position:sticky;gap:10px}
+ .brand{max-width:calc(100% - 60px)}
+ .main-nav{max-height:calc(100vh - 90px);overflow-y:auto}
+ .page-shell{width:calc(100% - 32px)}
+ .stitch-material-layout,.stitch-lesson-layout{grid-template-columns:1fr!important}
+ .stitch-material-sidebar{position:static!important;width:100%;max-width:none}
+ .stitch-goal-layout,.stitch-help-layout{grid-template-columns:1fr}
+ .hunt-instructions{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ body{overflow-x:hidden}
+ .page-shell{width:calc(100% - 28px);margin:18px auto 92px}
+ .topbar{padding:10px 14px;min-height:64px}
+ .brand strong{font-size:14px}
+ .brand small{font-size:10px}
+ .brand-mark{width:39px;height:39px;border-radius:12px}
+ .menu-toggle{padding:8px 12px;font-size:19px}
+ .main-nav{width:100%;flex-basis:100%}
+ .hero{grid-template-columns:minmax(0,1fr);padding:25px 20px;gap:12px}
+ .hero h1{font-size:clamp(29px,8vw,38px)}
+ .hero-art{min-height:115px}
+ .cards,.stitch-quiz-index-grid{grid-template-columns:1fr}
+ .stitch-hero{grid-template-columns:minmax(0,1fr)}
+ .stitch-hero h1{font-size:clamp(29px,8vw,38px)}
+ .stitch-module-card,.stitch-teacher-card,.stitch-mini-game{min-width:0}
+ .stitch-mobile-nav{left:8px;right:8px;bottom:8px;width:auto;display:flex;justify-content:flex-start;gap:4px;padding:7px;border-radius:16px}
+ .stitch-mobile-nav a{min-width:58px;padding:6px 7px;font-size:10px}
+ .stitch-mobile-nav a span{font-size:17px}
+ .hunt-hero{padding:20px!important;border-radius:18px}
+ .hunt-hero:after{right:6px;top:5px;font-size:82px}
+ .hunt-stats{gap:7px}
+ .hunt-stats span{font-size:11px;padding:7px 9px}
+ .hunt-workspace{padding:12px;border-radius:17px}
+ .hunt-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .hunt-toolbar h2{font-size:19px}
+ .hunt-toolbar-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .hunt-toolbar-actions label{min-width:0}
+ .hunt-toolbar-actions select{width:100%;font-size:12px;padding:9px 7px}
+ .hunt-table-meta{font-size:11px}
+ .hunt-table-wrap{max-height:310px}
+ .hunt-mission-card{padding:15px;margin-top:16px}
+ .hunt-mission-card h3{font-size:18px}
+ .hunt-mission-card p{font-size:13px}
+ .hunt-answer-fields{grid-template-columns:minmax(0,1fr)}
+ .hunt-answer-fields input{font-size:16px;min-height:44px}
+ .hunt-actions{align-items:stretch}
+ .hunt-actions .btn,.hunt-actions button{width:100%;min-height:44px}
+ .panel,.card{padding:16px}
+ .table-wrap table{min-width:560px}
+ .footer{padding-bottom:95px}
+}
+@media(max-width:380px){
+ .page-shell{width:calc(100% - 22px)}
+ .hunt-toolbar-actions{grid-template-columns:1fr}
+ .hunt-stats span{font-size:10px}
+ .stitch-mobile-nav a{min-width:52px;font-size:9px}
+ .hero h1{font-size:29px}
+}
+@media(hover:none){
+ .card:hover,.chapter:hover,.stitch-quiz-index-card:hover{transform:none}
+}

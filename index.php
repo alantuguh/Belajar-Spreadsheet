@@ -8,7 +8,7 @@ $csrf=csrf_token();
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554"><meta name="description" content="E-Modul interaktif KKA Kelas VIII untuk belajar mengolah dan menyajikan data menggunakan spreadsheet.">
 <title>Belajar Spreadsheet Itu Seru!</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/style.css?v=stitch-game-20261203-01">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/style.css?v=responsive-20261203-02">
 </head>
 <body data-csrf="<?= e($csrf) ?>">
 <header class="topbar">
@@ -28,5 +28,5 @@ $csrf=csrf_token();
 <a href="#akun"><span>●</span>Login</a>
 </nav>
 <footer class="footer"><p>© 2026 Belajar Spreadsheet Itu Seru! · E-Modul KKA Kelas VIII</p><p>Belajar, praktik, evaluasi, dan refleksi.</p></footer>
-<script src="js/app.js?v=stitch-game-20261203-01"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js?v=stitch-game-20261203-01",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});}</script>
+<script src="js/app.js?v=responsive-20261203-02"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js?v=responsive-20261203-02",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});}</script>
 </body></html>

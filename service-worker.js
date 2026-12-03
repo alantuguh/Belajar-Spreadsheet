@@ -1,4 +1,4 @@
-const CACHE="bss-data-hunt-20261203-v6";
+const CACHE="bss-data-hunt-responsive-v7";
 const OFFLINE_FILES=["./assets/downloads/Paket_Latihan_Spreadsheet_Kelas_VIII.xlsx","./assets/downloads/Ringkasan_Materi_Spreadsheet_Kelas_VIII.pdf","./assets/captions/bab1.vtt","./assets/captions/bab2.vtt","./assets/captions/bab3.vtt"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(OFFLINE_FILES);await self.skipWaiting();})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
