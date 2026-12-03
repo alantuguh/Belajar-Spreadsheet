@@ -2,7 +2,9 @@
   "name": "belajar-spreadsheet-vercel",
   "version": "1.0.0",
   "private": true,
-  "engines": {"node": "20.x"},
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "bcryptjs": "^2.4.3",
