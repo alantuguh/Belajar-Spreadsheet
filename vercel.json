@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    {"source": "/api/auth", "destination": "/api/auth.js"},
+    {"source": "/api/learning", "destination": "/api/learning.js"},
+    {"source": "/api/teacher", "destination": "/api/teacher.js"}
+  ]
+}
