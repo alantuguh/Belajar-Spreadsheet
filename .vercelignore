@@ -1,0 +1,11 @@
+# Proyek Vercel menggunakan API Node.js. Abaikan file PHP lama agar tidak
+# menimbulkan konflik nama fungsi seperti api/auth.js dan api/auth.php.
+**/*.php
+**/*.phtml
+**/*.phar
+node_modules/
+.git/
+.env
+.env.*
+!.env.example
+!.env.local.example
