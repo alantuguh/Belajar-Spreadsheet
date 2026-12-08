@@ -1,5 +1,12 @@
 Options -Indexes
 DirectoryIndex index.php
+
+# Map extensionless API URLs (api/auth) to the PHP handlers (api/auth.php).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/([^/]+)$ api/$1.php [L,QSA]
+
 <FilesMatch "^(\.env|composer\.(json|lock)|README\.md)$">
   Require all denied
 </FilesMatch>
