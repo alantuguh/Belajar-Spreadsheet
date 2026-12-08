@@ -47,7 +47,7 @@ function huntPage(){return `
 </section>`}
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function api(url,method="GET",body=null){const opt={method,headers:{"Content-Type":"application/json","X-CSRF-Token":csrf},credentials:"same-origin"};if(body)opt.body=JSON.stringify(body);const res=await fetch(url,opt);const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.message||"Permintaan gagal.");return data}
+async function api(url,method="GET",body=null){const opt={method,headers:{"Content-Type":"application/json","X-CSRF-Token":csrf},credentials:"same-origin"};if(body)opt.body=JSON.stringify(body);const res=await fetch(url,opt);let data=null;try{data=await res.json()}catch{throw new Error(`Server sedang bermasalah (HTTP ${res.status}). Muat ulang halaman, lalu coba lagi.`)}if(!res.ok||!data.ok)throw new Error(data.message||"Permintaan gagal.");return data}
 function btn(t,h,c="primary"){return `<a class="btn ${c}" href="${h}">${t}</a>`}
 function home(){return `
 <section class="stitch-hero">

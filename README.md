@@ -25,18 +25,18 @@ Ini adalah full project sisi klien. Skor dan pertanyaan tersimpan di browser/per
 Konten disusun mengikuti tiga TP, daftar fungsi, alur kuis lima soal per bab, remedial di bawah 70, paket luring, dan Tanya Guru dalam proposal. Video pembelajaran maksimal tiga menit dan aset tangkapan layar berlisensi sendiri belum disertakan; tambahkan setelah merekam/membuat aset asli.
 
 
-## Integrasi Supabase (akun, nilai terpusat, dashboard guru)
-1. Buat project Supabase.
-2. Buka SQL Editor dan jalankan seluruh isi `supabase/schema.sql`.
-3. Salin Project URL dan anon/publishable key ke `js/supabase-config.js`.
-4. Pada Authentication > Providers, aktifkan Email. Untuk kelas tertutup, pertimbangkan mematikan pendaftaran publik setelah akun siswa dibuat.
-5. Buat akun guru melalui Authentication > Users. Ambil UUID guru, lalu jalankan:
-   `update public.profiles set role='teacher' where id='UUID_GURU';`
-6. Siswa mendaftar melalui menu Akun. Trigger database otomatis membuat profil dengan role student.
-7. Deploy folder ini ke hosting HTTPS. Jangan pernah memasukkan service_role key ke kode frontend.
+## Backend (akun, nilai terpusat, dashboard guru)
+1. Backend produksi berjalan di Vercel (API serverless Node.js `/api/*.js`) dengan database PostgreSQL Neon — lihat `README-VERCEL.md`.
+2. Jalankan seluruh isi `database/schema-postgres.sql` di Neon SQL Editor (membuat tabel + akun demo).
+3. Isi environment variables `DATABASE_URL` dan `JWT_SECRET` di Vercel, lalu deploy.
+4. Untuk kelas tertutup, pertimbangkan mematikan pendaftaran publik setelah akun siswa dibuat.
+5. Buat akun guru melalui pendaftaran biasa, lalu jalankan di Neon SQL Editor:
+   `update public.users set role='teacher' where email='email-guru@sekolah.sch.id';`
+6. Siswa mendaftar melalui menu Akun (otomatis berrole student).
+7. Versi lokal XAMPP (PHP + MySQL) tetap tersedia — lihat `README-XAMPP.md`.
 
 Dashboard guru: login dengan akun teacher lalu buka menu Akun > Dashboard Guru.
-Skor kuis dan pertanyaan siswa dikirim ke Supabase jika konfigurasi tersedia. Mode lokal tetap tersedia jika Supabase belum diatur.
+Skor kuis dan pertanyaan siswa tersimpan di database server.
 
 ## Video dan subtitle
 - Caption WebVTT Bab 1–3 sudah disediakan di `assets/captions/`.
@@ -45,7 +45,7 @@ Skor kuis dan pertanyaan siswa dikirim ke Supabase jika konfigurasi tersedia. Mo
 - Setelah menambahkan MP4, deploy ulang. Video tidak disediakan otomatis karena proposal menghendaki rekaman layar buatan pengembang.
 
 ## Keamanan dan batasan
-- Supabase anon key boleh digunakan di frontend hanya bersama Row Level Security yang benar. Service role key adalah rahasia dan tidak boleh ditaruh di browser.
+- Connection string database dan `JWT_SECRET` hanya boleh berada di environment variables server Vercel, tidak pernah di kode frontend.
 - Role guru ditetapkan manual oleh pemilik project melalui SQL; siswa tidak dapat memilih role guru saat mendaftar.
 - Dashboard guru menampilkan rekap kuis dan pertanyaan. Database juga menyimpan refleksi; dashboard dapat diperluas untuk menampilkan rekap refleksi.
 - Belum ada manajemen akun siswa massal atau pengaturan ulang password khusus sekolah.

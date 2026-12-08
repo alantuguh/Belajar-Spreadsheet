@@ -27,23 +27,22 @@ Paket ini dijalankan dengan Node.js + Vercel CLI. Tidak membutuhkan XAMPP, Apach
    npx vercel@latest --version
    ```
 
-## B. Siapkan database Supabase
+## B. Siapkan database Neon (PostgreSQL)
 
-API login, pendaftaran, data belajar dan dashboard guru membutuhkan Supabase.
+API login, pendaftaran, data belajar dan dashboard guru membutuhkan database PostgreSQL.
 
-1. Buat project di https://supabase.com.
-2. Buka SQL Editor dan jalankan seluruh isi `supabase/schema.sql`.
-3. Salin Project URL dan `service_role` key dari Project Settings → API.
+1. Sambungkan Neon dari dashboard Vercel: project → **Storage/Integrations** → **Neon** → Create database.
+2. Buka Neon SQL Editor dan jalankan seluruh isi `database/schema-postgres.sql` (membuat tabel + akun demo).
+3. Salin connection string `DATABASE_URL` dari Vercel → Settings → Environment Variables (atau Neon → Connection Details).
 4. Salin `.env.local.example` menjadi `.env.local`.
 5. Isi `.env.local`:
 
    ```env
-   SUPABASE_URL=https://PROJECT_ID.supabase.co
-   SUPABASE_SERVICE_ROLE_KEY=SERVICE_ROLE_KEY_ANDA
+   DATABASE_URL=postgresql://user:password@ep-xxx.aws.neon.tech/neondb?sslmode=require
    JWT_SECRET=SECRET_ACAK_PANJANG_MINIMAL_32_KARAKTER
    ```
 
-   Jangan commit atau membagikan `.env.local`. Jangan pernah memasukkan service role key ke `js/app.js`.
+   Jangan commit atau membagikan `.env.local`. Jangan pernah memasukkan connection string ke `js/app.js`.
 
 ## C. Jalankan project di luar htdocs
 
@@ -76,7 +75,7 @@ Hapus juga fungsi PHP lama lain di dalam folder `api/` jika ada. Pastikan folder
 
 ### 2. Push project ini ke GitHub
 
-Upload seluruh isi folder project (bukan folder pembungkusnya) ke root repository. Root harus berisi `index.html`, `package.json`, `vercel.json`, `api/`, `css/`, `js/`, `assets/`, dan `supabase/`.
+Upload seluruh isi folder project (bukan folder pembungkusnya) ke root repository. Root harus berisi `index.html`, `package.json`, `vercel.json`, `api/`, `css/`, `js/`, `assets/`, dan `database/`.
 
 Jangan upload `.env.local` atau `node_modules/`.
 
@@ -88,8 +87,7 @@ Jangan upload `.env.local` atau `node_modules/`.
 4. Build Command: kosongkan (tidak ada proses bundling frontend).
 5. Output Directory: kosongkan.
 6. Tambahkan Environment Variables berikut untuk Production, Preview, dan Development:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `DATABASE_URL` (otomatis terisi oleh integrasi Neon, atau salin manual dari Neon)
    - `JWT_SECRET`
 7. Deploy.
 
@@ -117,6 +115,6 @@ npm run deploy
 ## Catatan
 
 - Data MySQL/XAMPP lama tidak otomatis pindah ke Supabase PostgreSQL.
-- Menjalankan website lokal memerlukan kredensial Supabase yang valid karena endpoint autentikasi dan penyimpanan data mengakses database tersebut.
+- Menjalankan website lokal memerlukan `DATABASE_URL` Neon yang valid karena endpoint autentikasi dan penyimpanan data mengakses database tersebut.
 - Cookie sesi lokal tidak memakai flag `Secure` pada HTTP localhost; deployment production tetap memakai `Secure`.
 - Vercel menjalankan API sebagai Serverless Functions. Ini bukan server PHP/Apache dan tidak menggunakan `htdocs`.
