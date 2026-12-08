@@ -32,7 +32,7 @@ Paket ini dijalankan dengan Node.js + Vercel CLI. Tidak membutuhkan XAMPP, Apach
 API login, pendaftaran, data belajar dan dashboard guru membutuhkan database PostgreSQL.
 
 1. Sambungkan Neon dari dashboard Vercel: project → **Storage/Integrations** → **Neon** → Create database.
-2. Buka Neon SQL Editor dan jalankan seluruh isi `database/schema-postgres.sql` (membuat tabel + akun demo).
+2. Skema database (tabel + akun demo) dibuat otomatis saat akses pertama; jalankan `database/schema-postgres.sql` manual hanya bila diperlukan.
 3. Salin connection string `DATABASE_URL` dari Vercel → Settings → Environment Variables (atau Neon → Connection Details).
 4. Salin `.env.local.example` menjadi `.env.local`.
 5. Isi `.env.local`:
@@ -103,7 +103,7 @@ npm run deploy
 ## E. Setelah deploy
 
 - Tes URL website, daftar akun siswa, login, logout, game, dan dashboard guru.
-- Untuk menjadikan akun sebagai guru, ubah role akun yang telah dibuat melalui Supabase SQL Editor, misalnya:
+- Untuk menjadikan akun sebagai guru, ubah role akun yang telah dibuat melalui Neon SQL Editor, misalnya:
 
   ```sql
   update public.users set role='teacher' where email='guru@sekolah.sch.id';
@@ -114,7 +114,7 @@ npm run deploy
 
 ## Catatan
 
-- Data MySQL/XAMPP lama tidak otomatis pindah ke Supabase PostgreSQL.
+- Data MySQL/XAMPP lama tidak otomatis pindah ke Neon PostgreSQL.
 - Menjalankan website lokal memerlukan `DATABASE_URL` Neon yang valid karena endpoint autentikasi dan penyimpanan data mengakses database tersebut.
 - Cookie sesi lokal tidak memakai flag `Secure` pada HTTP localhost; deployment production tetap memakai `Secure`.
 - Vercel menjalankan API sebagai Serverless Functions. Ini bukan server PHP/Apache dan tidak menggunakan `htdocs`.

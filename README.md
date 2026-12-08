@@ -19,7 +19,7 @@
 - Service worker dan manifest untuk cache aset saat offline.
 
 ## Batasan penting
-Ini adalah full project sisi klien. Skor dan pertanyaan tersimpan di browser/perangkat yang digunakan, bukan otomatis terkirim ke database atau dashboard guru. Agar guru dapat melihat rekap dari banyak siswa, dibutuhkan backend/API dan database (misalnya Supabase/Firebase atau server sekolah), beserta kebijakan privasi dan autentikasi. Jangan menggunakan data pribadi siswa asli sebelum sistem penyimpanan dan izin sekolah disiapkan.
+Ini adalah full project sisi klien. Skor dan pertanyaan tersimpan di browser/perangkat yang digunakan, bukan otomatis terkirim ke database atau dashboard guru. Agar guru dapat melihat rekap dari banyak siswa, dibutuhkan backend/API dan database (misalnya Neon atau server sekolah), beserta kebijakan privasi dan autentikasi. Jangan menggunakan data pribadi siswa asli sebelum sistem penyimpanan dan izin sekolah disiapkan.
 
 ## Catatan materi
 Konten disusun mengikuti tiga TP, daftar fungsi, alur kuis lima soal per bab, remedial di bawah 70, paket luring, dan Tanya Guru dalam proposal. Video pembelajaran maksimal tiga menit dan aset tangkapan layar berlisensi sendiri belum disertakan; tambahkan setelah merekam/membuat aset asli.
@@ -27,7 +27,7 @@ Konten disusun mengikuti tiga TP, daftar fungsi, alur kuis lima soal per bab, re
 
 ## Backend (akun, nilai terpusat, dashboard guru)
 1. Backend produksi berjalan di Vercel (API serverless Node.js `/api/*.js`) dengan database PostgreSQL Neon — lihat `README-VERCEL.md`.
-2. Jalankan seluruh isi `database/schema-postgres.sql` di Neon SQL Editor (membuat tabel + akun demo).
+2. Skema database (tabel + akun demo) dibuat otomatis saat akses pertama; `database/schema-postgres.sql` tersedia sebagai referensi/manual.
 3. Isi environment variables `DATABASE_URL` dan `JWT_SECRET` di Vercel, lalu deploy.
 4. Untuk kelas tertutup, pertimbangkan mematikan pendaftaran publik setelah akun siswa dibuat.
 5. Buat akun guru melalui pendaftaran biasa, lalu jalankan di Neon SQL Editor:

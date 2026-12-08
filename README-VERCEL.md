@@ -6,7 +6,7 @@ Versi XAMPP sebelumnya menggunakan PHP Native + MySQL. Vercel tidak menjalankan 
 ## 1. Siapkan Neon (database PostgreSQL)
 1. Buka project Vercel Anda → menu **Storage** (atau **Integrations**) → pilih **Neon** → **Create database** / **Connect**. Ikuti proses OAuth (akun Neon dibuat otomatis lewat Vercel, free tier).
 2. Setelah terhubung, Vercel otomatis menambahkan environment variable database (biasanya `DATABASE_URL`) ke project Anda.
-3. Buka **Neon Console** (console.neon.tech, login via Vercel) → **SQL Editor** → salin dan jalankan seluruh isi `database/schema-postgres.sql`. File ini membuat 4 tabel **dan** langsung membuat dua akun demo (guru + siswa).
+3. Skema database **dibuat otomatis** oleh aplikasi saat pertama kali diakses (4 tabel + dua akun demo guru & siswa, semua perintah idempoten — aman dijalankan berulang). File `database/schema-postgres.sql` tetap tersedia sebagai referensi atau untuk menjalankan SQL manual di Neon Console bila diperlukan.
 
 ## 2. Upload ke GitHub
 1. Ekstrak ZIP ini.
@@ -29,12 +29,12 @@ Atau dari terminal setelah login dan project di-link:
 npm install
 npx vercel@latest login
 npx vercel link --yes
-npx vercel env add JWT_SECRET production
+npx vercel env add JWT_SECRET --value '<string-acak-panjang-minimal-32-karakter>' --environment production,preview --sensitive --yes
 npx vercel --prod
 ```
 
 ## 4. Membuat akun guru
-- Akun demo guru sudah dibuat oleh `database/schema-postgres.sql` (`guru.demo@spreadsheet.test`).
+- Akun demo guru dibuat otomatis saat akses pertama (`guru.demo@spreadsheet.test`).
 - Untuk akun lain: daftar melalui aplikasi, lalu buka Neon SQL Editor dan jalankan:
   `update public.users set role='teacher' where email='email-guru@sekolah.sch.id';`
 - Logout lalu login kembali menggunakan akun tersebut.
